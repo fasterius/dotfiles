@@ -105,7 +105,11 @@ vim.api.nvim_create_autocmd("VimEnter", {
         if next(vim.fn.argv()) == nil then
             -- Defer to until after full start-up is done
             vim.schedule(function()
-                if fzf.path.is_git_repo({}, true) then
+                local conflicts =
+                    vim.fn.systemlist("git diff --name-only --diff-filter=U")
+                if vim.v.shell_error == 0 and #conflicts > 0 then
+                    vim.cmd("DiffviewOpen")
+                elseif fzf.path.is_git_repo({}, true) then
                     fzf.git_files()
                 else
                     fzf.files()
