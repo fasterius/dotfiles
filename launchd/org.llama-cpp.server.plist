@@ -27,7 +27,7 @@
         <string>--api-key-file</string>
         <string>@HOME@/.local/share/llama.cpp/api-key</string>
         <string>--cors-origins</string>
-        <string>localhost</string>
+        <string>http://llm.internal:8080</string>
         <string>--no-slots</string>
         <string>--host</string>
         <string>127.0.0.1</string>
